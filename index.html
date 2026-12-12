@@ -1087,7 +1087,7 @@
         heroImage: "IMG_2069.jpg",
         heroCaption: "Hands raised before the stage lights in Istanbul: Gen Z continues to fill concert halls despite rising ticket prices.",
         nextId: 'algorithms',
-        prevId: 'cisterns',
+        prevId: 'matcha',
         bodyHTML: `
           <h2>The Call of Music Is Greater Than the Budget: Taking Their Place in Front of the Stage with Limited Means</h2>
           <p>As the weekend approaches, one sight remains unchanged along Istanbul's music route spanning Kadıköy, Beşiktaş, and Beyoğlu: lines of young people stretching out in front of concert venues. In a period where ticket prices for popular open-air stages and major indoor concerts start at 1,200 TL and climb up to the 4,500 TL band as of 2026, one might assume access to live music has become difficult yet the picture on the ground tells the exact opposite story. Quotas selling out within seconds of going on sale and packed concert grounds prove that young people's passion for music goes far beyond economic barriers.</p>
@@ -1256,7 +1256,7 @@
         readTime: "8 Min Read",
         heroImage: "IMG_0663.jpeg",
         heroCaption: "Vibrant emerald ceremonial matcha latte art: An ancient East Asian ritual takes root across Istanbul's third-wave cafes.",
-        nextId: 'cisterns',
+        nextId: 'concerts',
         prevId: 'algorithms',
         bodyHTML: `
           <h2>A Game-Changing Choice on Menus: Bamboo Whisks Beside Espresso Machines</h2>
@@ -1375,29 +1375,7 @@
          -> 4. haberini tamamladığında sadece aşağıdaki lead ve bodyHTML kısmını
             kendi metninle değiştirmen yeterli!
          ========================================================================= */
-      cisterns: {
-        id: 'cisterns',
-        category: 'art',
-        categoryLabel: 'ART & DIGITAL HERITAGE',
-        tagClass: 'kicker-cat cat-art',
-        title: "Contemporary Art Among the Columns: How Historic Cisterns Are Transforming into Next-Generation Experience Spaces",
-        lead: "Beneath Istanbul's historic peninsula, centuries-old underground water reservoirs are evolving from silent architectural monuments into immersive stages for digital light installations, spatial acoustics, and contemporary art.",
-        byline: "Art & Heritage Desk · Historic Peninsula Field Report",
-        readTime: "7 Min Read",
-        heroImage: "cistern_hero.jpg",
-        heroCaption: "Light projections dancing across Byzantine marble columns: Istanbul's historic cisterns reimagined as contemporary sensory spaces.",
-        nextId: 'concerts',
-        prevId: 'matcha',
-        bodyHTML: `
-          <h2>Subterranean Memory Meets Contemporary Digital Aesthetics</h2>
-          <p>Across Istanbul's Historic Peninsula, monumental underground structures such as the Basilica Cistern, Şerefiye Cistern, and Binbirdirek Cistern are undergoing a profound cultural transformation. Once visited solely as quiet relics of Byzantine hydraulic engineering, these vaulted stone chambers have become dynamic multidisciplinary venues where site-specific contemporary sculptures, 360-degree projection mapping, and spatial sound design interact with thousand-year-old marble columns and shallow water reflections.</p>
-
-          <h2>Multi-Sensory Experience Architecture for a New Generation</h2>
-          <p>For younger audiences accustomed to fast-paced digital environments, the juxtaposition of damp stone acoustics, dim atmospheric lighting, and contemporary visual art creates an intense sense of spatial presence. Rather than observing artworks behind velvet ropes in white-cube galleries, visitors walk along elevated walkways surrounded by light beams reflected off water surfaces—turning heritage preservation into a living, participatory sensory journey.</p>
-
-          <blockquote class="editorial-quote">"Bu alan 4. haberinin tam metni ve röportaj alıntıları için hazırlandı. Yazını tamamladığında index.html içinde 'cisterns:' bölümüne metnini yapıştırman yeterli."</blockquote>
-        `
-      }
+      
     };
 
     let currentFontSize = 1.125;
@@ -1494,7 +1472,7 @@
       document.getElementById('front-page-view').style.display = 'block';
 
       let matches = 0;
-      const mapIds = ['concerts', 'algorithms', 'matcha', 'cisterns'];
+      const mapIds = ['concerts', 'algorithms', 'matcha'];
       mapIds.forEach(id => {
         const art = ARTICLES[id];
         const fullText = (art.title + ' ' + art.lead + ' ' + art.bodyHTML).toLowerCase();
