@@ -782,11 +782,68 @@
     @media (max-width: 640px) {
       .footer-meta { text-align: left; }
     }
+    /* NYT-Style Selection Share Quote Popover */
+    #quote-popover {
+      position: absolute;
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      background: #141413;
+      color: #FAF8F5;
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      z-index: 1200;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transform: translate(-50%, -100%);
+      margin-top: -10px;
+      white-space: nowrap;
+    }
+
+    #quote-popover::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: #141413 transparent transparent transparent;
+    }
+
+    #quote-popover button {
+      background: transparent;
+      border: none;
+      color: #FAF8F5;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    #quote-popover button:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    #quote-popover .popover-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.25);
+    }
   </style>
 </head>
 <body>
   <div id="read-progress"></div>
-
+<div id="quote-popover">
+    <button type="button" id="copy-quote-btn" onclick="copySelectedQuote()">❝ Copy Quote</button>
+    <span class="popover-divider"></span>
+    <button type="button" onclick="shareSelectedQuoteX()">Share on X</button>
+  </div>
   <!-- Top Utility Bar -->
   <div class="utility-bar">
     <div class="utility-inner">
@@ -1423,6 +1480,49 @@
         openArticle(hash);
       }
     });
+    // NYT-Style Share Quote on Text Selection
+    let selectedQuoteText = '';
+    const quotePopover = document.getElementById('quote-popover');
+
+    document.addEventListener('mouseup', (e) => {
+      if (quotePopover.contains(e.target)) return;
+
+      const selection = window.getSelection();
+      const text = selection ? selection.toString().trim() : '';
+      const articleBody = document.querySelector('#article-view .article-body');
+
+      if (text.length >= 15 && articleBody && selection.anchorNode && articleBody.contains(selection.anchorNode)) {
+        selectedQuoteText = text;
+        const range = selection.getRangeAt(0);
+        const rect = range.getBoundingClientRect();
+
+        quotePopover.style.left = (rect.left + rect.width / 2 + window.scrollX) + 'px';
+        quotePopover.style.top = (rect.top + window.scrollY) + 'px';
+        quotePopover.style.display = 'flex';
+      } else {
+        quotePopover.style.display = 'none';
+      }
+    });
+
+    function copySelectedQuote() {
+      if (!selectedQuoteText) return;
+      const formatted = `"${selectedQuoteText}" — The Istanbul Chronicle (${window.location.href})`;
+      navigator.clipboard?.writeText(formatted);
+      const btn = document.getElementById('copy-quote-btn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => {
+        btn.textContent = '❝ Copy Quote';
+        quotePopover.style.display = 'none';
+      }, 1200);
+    }
+
+    function shareSelectedQuoteX() {
+      if (!selectedQuoteText) return;
+      const tweetText = encodeURIComponent(`"${selectedQuoteText}" — The Istanbul Chronicle`);
+      const tweetUrl = encodeURIComponent(window.location.href);
+      window.open(`https://twitter.com/intent/tweet?text=${tweetText}&url=${tweetUrl}`, '_blank', 'noopener');
+      quotePopover.style.display = 'none';
+    }
   </script>
 </body>
 </html>
