@@ -658,7 +658,18 @@
       font-style: normal;
       color: var(--text-primary);
     }
+/* Haber kategorisine göre röportaj soru ve kenar çizgisi renkleri */
+    #article-view[data-category="music"] .interview-q { color: var(--accent-burgundy); }
+    #article-view[data-category="music"] .interview-a { border-left-color: var(--accent-burgundy); }
 
+    #article-view[data-category="culture"] .interview-q { color: var(--accent-navy); }
+    #article-view[data-category="culture"] .interview-a { border-left-color: var(--accent-navy); }
+
+    #article-view[data-category="gastronomy"] .interview-q { color: var(--accent-olive); }
+    #article-view[data-category="gastronomy"] .interview-a { border-left-color: var(--accent-olive); }
+
+    #article-view[data-category="art"] .interview-q { color: var(--accent-cistern); }
+    #article-view[data-category="art"] .interview-a { border-left-color: var(--accent-cistern); }
     .editorial-quote {
       background: var(--quote-bg);
       border-left: 3px solid var(--text-primary);
@@ -1540,6 +1551,7 @@
       document.getElementById('search-status').style.display = 'none';
       const articleView = document.getElementById('article-view');
       articleView.style.display = 'block';
+      articleView.dataset.category = art.category;
 
       const container = document.getElementById('article-container');
       container.innerHTML = `
