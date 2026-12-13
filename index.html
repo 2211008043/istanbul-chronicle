@@ -403,9 +403,32 @@
     }
 
     .editorial-feature-card:hover .card-headline {
-      color: var(--accent-burgundy);
+      
     }
+/* Kategoriye göre hover başlık ve Read Full Story renkleri */
+.editorial-feature-card[data-category="music"]:hover .card-headline,
+.editorial-feature-card[data-category="music"]:hover .read-full-link {
+  color: var(--accent-burgundy);
+}
 
+.editorial-feature-card[data-category="culture"]:hover .card-headline,
+.editorial-feature-card[data-category="culture"]:hover .read-full-link {
+  color: var(--accent-navy);
+}
+
+.editorial-feature-card[data-category="gastronomy"]:hover .card-headline,
+.editorial-feature-card[data-category="gastronomy"]:hover .read-full-link {
+  color: var(--accent-olive);
+}
+
+.editorial-feature-card[data-category="art"]:hover .card-headline,
+.editorial-feature-card[data-category="art"]:hover .read-full-link {
+  color: var(--accent-cistern);
+}
+
+.editorial-feature-card:hover .read-full-link {
+  transform: translateX(3px);
+}
     .card-deck {
       font-family: 'Newsreader', Georgia, serif;
       font-size: 1.15rem;
@@ -475,10 +498,7 @@
       transition: transform 0.2s ease;
     }
 
-    .editorial-feature-card:hover .read-full-link {
-      transform: translateX(3px);
-      color: var(--accent-burgundy);
-    }
+    
 
     /* Full Article Reader View */
     #article-view {
