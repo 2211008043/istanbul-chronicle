@@ -326,17 +326,20 @@
       gap: 3.5rem;
     }
 
-    .editorial-feature-card {
-      background: transparent;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid var(--border-color);
+   .editorial-feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .editorial-feature-card:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .editorial-feature-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--text-muted);
     }
 
     .media-frame {
