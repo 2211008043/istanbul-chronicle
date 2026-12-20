@@ -944,10 +944,110 @@
       color: var(--text-secondary);
       margin: 0;
     }
+    /* Fotoğraf Büyütme (Lightbox) */
+    #lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 14, 13, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      z-index: 2000;
+      cursor: zoom-out;
+      animation: fadeIn 0.2s ease;
+    }
+
+    #lightbox-overlay img {
+      max-width: min(92vw, 1100px);
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      cursor: default;
+    }
+
+    #lightbox-caption {
+      color: #F3EFEA;
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    #lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    #article-view img {
+      cursor: zoom-in;
+    }
+
+    /* Yukarı Çık (Back to Top) Butonu */
+    #back-to-top {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 950;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #back-to-top:hover {
+      transform: translateY(-3px);
+    }
   </style>
 </head>
 <body>
   <div id="read-progress"></div>
+  <div id="lightbox-overlay" onclick="closeLightbox(event)">
+    <button id="lightbox-close" type="button" onclick="closeLightbox(event)" aria-label="Close">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption"></div>
+  </div>
+  <button id="back-to-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Yukarı Çık" aria-label="Back to top">↑</button>
   <div id="vox-card" role="tooltip">
     <div class="vox-card-kicker">
       <span id="vox-card-cat">GLOSSARY</span>
@@ -1911,6 +2011,44 @@
       const card = document.getElementById('vox-card');
       if (card && !card.contains(e.target) && !e.target.classList.contains('vox-term')) {
         hideVoxCard();
+      }
+    });
+    // Fotoğraf Büyütme (Lightbox)
+    const lightboxOverlay = document.getElementById('lightbox-overlay');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    document.addEventListener('click', (e) => {
+      const img = e.target.closest('#article-view img');
+      if (!img) return;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || '';
+      const fig = img.closest('figure');
+      const cap = fig ? fig.querySelector('figcaption') : null;
+      lightboxCaption.textContent = cap ? cap.textContent : img.alt || '';
+      lightboxOverlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeLightbox(e) {
+      if (e && e.target === lightboxImg) return;
+      lightboxOverlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxOverlay.style.display === 'flex') {
+        closeLightbox();
+      }
+    });
+
+    // Yukarı Çık (Back to Top) Butonu
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 450) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
       }
     });
   </script>
